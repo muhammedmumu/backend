@@ -22,12 +22,10 @@ app.get("/", (_req, res) => {
   res.status(200).json({ message: "API running" });
 });
 
-// Mount existing routers
 app.use("/api", userRouter);
 app.use("/api", adminRouter);
 app.use("/api/tasks", taskRoutes);
 
-// Auth routes
 app.use("/api/auth/employee", employeeRouter);
 app.use("/api/auth/admin", authAdminRouter);
 
@@ -35,7 +33,6 @@ const start = async () => {
   try {
     await mongoose.connect(process.env.MONGOURL || "");
     console.log("MongoDB connected");
-    // Start the server after successful DB connection
     app.listen(port, () => {
       console.log(`Server running on port ${port}`);
     });

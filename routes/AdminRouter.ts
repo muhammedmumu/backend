@@ -9,7 +9,6 @@ import {
 
 const router = express.Router();
 
-// Routes are mounted from server as /api/admins
 router.get("/admin", getAllAdmins);
 router.get("/admin/:id", getAdminById);
 router.post("/admin", createAdmin);

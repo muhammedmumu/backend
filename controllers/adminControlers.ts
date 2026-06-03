@@ -1,10 +1,6 @@
 import type { Request, Response } from "express";
 import Admin from "../model/Admin";
 
-// Beginner-friendly admin controllers (simple and easy to read)
-// NOTE: This example stores passwords in plain text for simplicity.
-// In a real app you MUST hash passwords before saving.
-
 export const getAllAdmins = async (_req: Request, res: Response) => {
   try {
     console.log("GET /admin - fetching all admins");
@@ -38,13 +34,11 @@ export const createAdmin = async (req: Request, res: Response) => {
         .json({ message: "Email and password are required" });
     }
 
-    // beginner: check if admin exists
     const existing = await Admin.findOne({ email });
     if (existing) {
       return res.status(400).json({ message: "Admin already exists" });
     }
 
-    // TODO: Hash the password before saving
     const admin = await Admin.create({ email, password });
     return res.status(201).json(admin);
   } catch (err: any) {

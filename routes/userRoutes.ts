@@ -8,7 +8,6 @@ import {
 
 const router = express.Router();
 
-// Routes are mounted from server as /api/
 router.get("/employees", getAllEmployees);
 router.post("/employees", createEmployee);
 router.put("/employees/:id", updateEmployee);

@@ -24,7 +24,6 @@ export const createEmployee = async (req: Request, res: Response) => {
       joiningDate,
     } = req.body;
 
-    // basic validation
     if (!employeeId || !name) {
       return res
         .status(400)
