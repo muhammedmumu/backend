@@ -88,11 +88,23 @@ export const createTask = async (req: AuthRequest, res: Response) => {
 
 export const getAllTasks = async (req: AuthRequest, res: Response) => {
   try {
-    if (!isAdmin(req)) {
-      return res.status(403).json({ message: "Only admin can view all tasks" });
+    if (isAdmin(req)) {
+      const tasks = await Task.find().sort({ createdAt: -1 });
+      return res.status(200).json(tasks);
     }
 
-    const tasks = await Task.find().sort({ createdAt: -1 });
+    if (req.user?.role !== "employee") {
+      return res.status(403).json({ message: "Access denied" });
+    }
+
+    const employeeId = await getLoggedInEmployeeId(req);
+    if (!employeeId) {
+      return res.status(400).json({
+        message: "employeeId not found for logged-in employee",
+      });
+    }
+
+    const tasks = await Task.find({ employeeId }).sort({ createdAt: -1 });
     return res.status(200).json(tasks);
   } catch (err: any) {
     console.error("Failed to get tasks", err);
